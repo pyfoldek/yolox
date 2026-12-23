@@ -59,6 +59,7 @@ android {
 setupDependencyInjection()
 
 dependencies {
+    implementation(projects.libraries.yolo)
     implementation(projects.appconfig)
     implementation(projects.features.enterprise.api)
     implementation(projects.features.preferences.api)

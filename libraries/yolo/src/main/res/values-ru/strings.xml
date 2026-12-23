@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="yolo_welcome_title">Ваши чаты, ваши правила</string>
     <string name="yolo_settings_title">YoloX: вид и приватность</string>
     <string name="yolo_settings_summary">Цвета, невидимка, скрытые чаты, прокси</string>
     <string name="yolo_search_hint">Поиск чатов и сообщений</string>

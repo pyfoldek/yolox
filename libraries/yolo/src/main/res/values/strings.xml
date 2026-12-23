@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="yolo_welcome_title">Your chats, your rules</string>
     <string name="yolo_settings_title">YoloX: look and privacy</string>
     <string name="yolo_settings_summary">Colours, ghost mode, hidden chats, proxy</string>
     <string name="yolo_search_hint">Search chats and messages</string>
