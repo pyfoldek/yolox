@@ -71,19 +71,24 @@ class User:
         return api('PUT', f'/_matrix/client/v3/rooms/{q(room)}/send/m.room.message/{secrets.token_hex(6)}', self.token,
                    {'msgtype': 'm.text', 'body': text})['event_id']
 
-    def receipts(self, room, of):
-        """События, прочитанные пользователем [of], как их видит этот пользователь."""
-        data = api('GET', '/_matrix/client/v3/sync?timeout=0', self.token)
-        found = set()
-        for event in data.get('rooms', {}).get('join', {}).get(room, {}).get('ephemeral', {}).get('events', []):
-            if event['type'] == 'm.receipt':
-                for event_id, kinds in event['content'].items():
-                    if of.id in kinds.get('m.read', {}):
-                        found.add(event_id)
-        return found
-
     def relations(self, room, event):
         return api('GET', f'/_matrix/client/v1/rooms/{q(room)}/relations/{q(event)}', self.token)['chunk']
+
+
+def receipts(user, event):
+    """Виды отметок о прочтении [event], которые сервер получил от [user]. Прямо из базы: приватные другим не видны."""
+    code = ('import sqlite3,json;c=sqlite3.connect("/data/homeserver.db");'
+            f'print(json.dumps([r[0] for r in c.execute("select receipt_type from receipts_linearized where user_id=? and event_id=?",("{user.id}","{event}"))]))')
+    return json.loads(sh('docker', 'exec', 'synapse', 'python', '-c', code, check=True))
+
+
+def wait_receipt(user, event, kind):
+    for _ in range(15):
+        found = receipts(user, event)
+        if kind in found:
+            return found
+        time.sleep(2)
+    raise AssertionError(f'ждали {kind}, на сервере: {receipts(user, event)}')
 
 
 # --- экран
@@ -145,6 +150,13 @@ def scroll_to(text, tries=9):
 def back():
     adb('input', 'keyevent', 'BACK')
     time.sleep(0.8)
+
+
+def close_warning():
+    """На эмуляторе нет доставщика уведомлений, приложение честно об этом предупреждает."""
+    if find('Не показывать больше') is not None:
+        tap('Не показывать больше')
+        tap(tag='dialog-positive')
 
 
 def shot(name):
@@ -215,11 +227,7 @@ def _():
     tap(tag='login-continue')
     end = time.time() + 120
     while time.time() < end:
-        if find('Не показывать больше') is not None:
-            # Предупреждение о том, что нет доставщика уведомлений
-            shot('02-no-distributor')
-            tap('Не показывать больше')
-            tap(tag='dialog-positive')
+        close_warning()
         if find('^Борис$') is not None:
             return
         # Предложения первого запуска
@@ -248,25 +256,21 @@ def _():
     tap('^Борис$')
     wait(tag='timeline')
     wait('прочитают тайно')
-    time.sleep(8)
+    found = wait_receipt(alice, last, 'm.read.private')
     shot('04-chat')
-    assert last not in bob.receipts(dm, alice), 'сервер получил отметку о прочтении'
+    assert 'm.read' not in found, 'сервер получил публичную отметку о прочтении'
     home()
 
 
-@step('Без невидимки отметка уходит (проверка самой проверки)')
+@step('Без невидимки уходит обычная отметка')
 def _():
     tap('невидимки')
     last = bob.say(dm, 'А это прочитают открыто')
     wait('прочитают открыто', seconds=40)
     tap('^Борис$')
     wait('прочитают открыто')
-    for _ in range(12):
-        if last in bob.receipts(dm, alice):
-            home()
-            return
-        time.sleep(2)
-    raise AssertionError('отметка не пришла на сервер')
+    wait_receipt(alice, last, 'm.read')
+    home()
 
 
 @step('Реакция двойным нажатием')
@@ -363,7 +367,10 @@ def _():
     assert mine == [f'{APP}/io.element.android.x.launcher.Notes'], f'в лаунчере: {mine}'
     adb('input', 'keyevent', 'HOME')
     adb('monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1')
-    wait('Поездка на море', seconds=40)
+    wait('Поездка на море|Не показывать больше', seconds=40)
+    close_warning()
+    wait('Поездка на море')
+    assert 'launcher.Notes' in adb('dumpsys', 'activity', 'activities'), 'запущен не псевдоним «Заметки»'
 
 
 @step('Приложение не падало')
