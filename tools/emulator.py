@@ -169,11 +169,11 @@ def step(title):
 
 def home():
     for _ in range(6):
-        if find(tag='home_screen-settings') is not None or find(r'^Чаты$') is not None:
+        if find('Поиск чатов') is not None:
             return
         back()
     adb('monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1')
-    wait(r'^Чаты$')
+    wait('Поиск чатов')
 
 
 alice, bob, carol = User('alice', 'Алиса'), User('bob', 'Борис'), User('carol', 'Вера')
@@ -219,7 +219,8 @@ def _():
             # Предупреждение о том, что нет доставщика уведомлений
             shot('02-no-distributor')
             tap('Не показывать больше')
-        if find('^Борис') is not None:
+            tap(tag='dialog-positive')
+        if find('^Борис$') is not None:
             return
         # Предложения первого запуска
         for text in (r'^Не сейчас$', r'^Not now$', r'^Пропустить$', r'^OK$'):
@@ -233,6 +234,8 @@ def _():
 @step('Список чатов')
 def _():
     wait('Поездка на море')
+    if find('Сделайте резервную копию') is not None:
+        tap('^Закрыть$')
     wait('Книжный клуб')
     shot('03-chats')
 
@@ -242,7 +245,7 @@ def _():
     tap('невидимки')
     last = bob.say(dm, 'Это сообщение прочитают тайно')
     wait('прочитают тайно', seconds=40)
-    tap('^Борис')
+    tap('^Борис$')
     wait(tag='timeline')
     wait('прочитают тайно')
     time.sleep(8)
@@ -256,7 +259,7 @@ def _():
     tap('невидимки')
     last = bob.say(dm, 'А это прочитают открыто')
     wait('прочитают открыто', seconds=40)
-    tap('^Борис')
+    tap('^Борис$')
     wait('прочитают открыто')
     for _ in range(12):
         if last in bob.receipts(dm, alice):
@@ -269,7 +272,7 @@ def _():
 @step('Реакция двойным нажатием')
 def _():
     event = bob.say(dm, 'Нажми дважды')
-    tap('^Борис')
+    tap('^Борис$')
     x, y = center(wait('Нажми дважды'))
     subprocess.run(['adb', 'shell', f'input tap {x} {y} & sleep 0.12; input tap {x} {y}; wait'], timeout=30)
     for _ in range(10):
@@ -283,20 +286,21 @@ def _():
 
 @step('Скрытый чат пропадает из списка')
 def _():
-    tap('^Вера', long=True)
+    tap('^Вера$', long=True)
     tap('Скрыть чат')
     shot('06-hide')
     back()
     time.sleep(1)
-    assert find('^Вера') is None, 'чат остался в списке'
+    assert find('^Вера$') is None, 'чат остался в списке'
     # На эмуляторе нет блокировки экрана, поэтому подтверждение не спрашивают
-    tap('^Чаты$', long=True)
-    wait('^Вера', seconds=10)
+    x, y = min((center(n) for n in nodes() if matches(n, '^Чаты$')), key=lambda point: point[1])
+    adb('input', 'swipe', *map(str, (x, y, x, y, 900)))
+    wait('^Вера$', seconds=10)
     adb('input', 'keyevent', 'HOME')
     time.sleep(3)
     adb('monkey', '-p', APP, '-c', 'android.intent.category.LAUNCHER', '1')
     wait('Поездка на море')
-    assert find('^Вера') is None, 'после сворачивания чат снова виден'
+    assert find('^Вера$') is None, 'после сворачивания чат снова виден'
 
 
 @step('Настройки')
@@ -318,7 +322,7 @@ def _():
     tap('Показывать удалённые')
     home()
     event = bob.say(dm, 'Сейчас я это удалю')
-    tap('^Борис')
+    tap('^Борис$')
     wait('Сейчас я это удалю')
     time.sleep(2)
     api('PUT', f'/_matrix/client/v3/rooms/{q(dm)}/redact/{q(event)}/{secrets.token_hex(6)}', bob.token, {})
@@ -337,7 +341,7 @@ def _():
     shot('11-violet')
     home()
     shot('12-chats-violet')
-    tap('^Борис')
+    tap('^Борис$')
     wait(tag='timeline')
     shot('13-chat-violet')
     home()
