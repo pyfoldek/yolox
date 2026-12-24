@@ -39,8 +39,9 @@ import io.element.android.tests.testutils.setSafeContent
 import org.junit.Test
 import org.robolectric.annotation.Config
 
+// The rows are taller than the ones of Element X: give the list a screen as high as the one of a phone
+@Config(qualifiers = "h1024dp")
 class RoomListViewTest : RobolectricTest() {
-    @Config(qualifiers = "h1024dp")
     @Test
     fun `displaying the view automatically sends a couple of UpdateVisibleRangeEvents`() = runAndroidComposeUiTest {
         val eventsRecorder = EventsRecorder<RoomListEvent>()

@@ -30,7 +30,7 @@ jobs:
           - name: основа
             tasks: >-
               :libraries:yolo:testDebugUnitTest
-              :libraries:network:testDebugUnitTest
+              :features:login:impl:testDebugUnitTest
               :libraries:androidutils:testDebugUnitTest
               :libraries:compound:testDebugUnitTest
               :libraries:designsystem:testDebugUnitTest

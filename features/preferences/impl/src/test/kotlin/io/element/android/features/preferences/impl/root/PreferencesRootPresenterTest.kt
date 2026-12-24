@@ -79,7 +79,7 @@ class PreferencesRootPresenterTest {
             val loadedState = awaitItem()
             assertThat(loadedState.theme).isEqualTo(ThemeOption.System)
             assertThat(loadedState.availableThemeOptions).isEqualTo(
-                listOf(ThemeOption.System, ThemeOption.Light, ThemeOption.Dark).toImmutableList()
+                ThemeOption.entries.toImmutableList()
             )
             assertThat(loadedState.userStatusState).isNotNull()
             assertThat(loadedState.showAnalyticsSettings).isFalse()

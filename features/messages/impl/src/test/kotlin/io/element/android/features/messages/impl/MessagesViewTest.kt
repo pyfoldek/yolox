@@ -181,6 +181,8 @@ class MessagesViewTest : RobolectricTest() {
         )
         // Cannot perform click on "Text", it's not detected. Use tag instead
         onAllNodesWithTag(TestTags.messageBubble.value).onFirst().performClick()
+        // A single click is known once the double click delay has elapsed
+        mainClock.advanceTimeBy(milliseconds = 1_000)
         callback.assertSuccess()
     }
 

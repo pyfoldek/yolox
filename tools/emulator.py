@@ -210,6 +210,7 @@ def _():
     adb('input', 'text', 'alice')
     tap(tag='login-password')
     adb('input', 'text', alice.password)
+    back()  # клавиатура закрывает кнопку
     shot('02-login')
     tap(tag='login-continue')
     end = time.time() + 120

@@ -8,7 +8,7 @@
 
 package io.element.android.libraries.designsystem.atomic.pages
 
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -18,11 +18,12 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import io.element.android.compound.theme.ElementTheme
-import io.element.android.libraries.designsystem.R
 import io.element.android.libraries.designsystem.preview.ElementPreview
 import io.element.android.libraries.designsystem.preview.PreviewsDayNight
 import io.element.android.libraries.designsystem.theme.components.Text
@@ -51,12 +52,17 @@ fun OnBoardingPage(
     ) {
         // BG
         if (renderBackground) {
-            Image(
+            // Two soft lights in the colours of the theme
+            val first = ElementTheme.materialColors.primaryContainer
+            val second = ElementTheme.materialColors.tertiaryContainer
+            Box(
                 modifier = Modifier
-                    .fillMaxSize(),
-                painter = painterResource(id = R.drawable.onboarding_bg),
-                contentScale = ContentScale.Crop,
-                contentDescription = null,
+                    .fillMaxSize()
+                    .background(ElementTheme.colors.bgCanvasDefault)
+                    .drawBehind {
+                        drawRect(Brush.radialGradient(listOf(first, Color.Transparent), Offset(size.width * 0.2f, size.height * 0.25f), size.width))
+                        drawRect(Brush.radialGradient(listOf(second, Color.Transparent), Offset(size.width, size.height * 0.5f), size.width * 0.8f))
+                    }
             )
         }
         Column(
