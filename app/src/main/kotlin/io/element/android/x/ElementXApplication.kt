@@ -78,6 +78,10 @@ class ElementXApplication private constructor(
             initializeComponent(CacheCleanerInitializer::class.java)
         }
 
+        // Create the notification channels now. Their constructor blocks the main thread on the preferences store: later, a main thread
+        // coroutine can be suspended while holding the lock of the store, and the application then hangs forever, usually during the login.
+        bindings<AppBindings>().notificationSoundUpdater()
+
         bindings<ApplicationBindings>().inject(this)
         elementCallActivityHost.bind { bindings<AppBindings>().nativeCallScreenHost() }
         applicationInfoLogger.log()
