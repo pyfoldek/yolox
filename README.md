@@ -12,7 +12,12 @@
 
 <p align="center"><a href="../../releases/latest"><b>Скачать APK</b></a> · <a href="https://yolo.pyfold.org">Все приложения Yolo</a></p>
 
-<!-- screens -->
+<p align="center">
+  <img src="docs/screens/chats.png" width="24%" alt="Список чатов">
+  <img src="docs/screens/chat.png" width="24%" alt="Чат">
+  <img src="docs/screens/settings.png" width="24%" alt="Вид и приватность">
+  <img src="docs/screens/light.png" width="24%" alt="Светлая тема">
+</p>
 
 Неофициальный форк. С Element и Matrix.org Foundation не связан.
 
