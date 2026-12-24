@@ -16,6 +16,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import kotlin.math.atan2
 import kotlin.math.cbrt
@@ -174,7 +175,11 @@ fun yoloColorScheme(seed: Int, dark: Boolean): ColorScheme {
 fun rememberYoloColorScheme(dark: Boolean, color: YoloColor = YoloConfig.color.value): ColorScheme {
     val context = LocalContext.current
     return if (color == YoloColor.System && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-        if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        // The configuration changes with the wallpaper colours
+        val configuration = LocalConfiguration.current
+        remember(context, configuration, dark) {
+            if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        }
     } else {
         remember(color, dark) { yoloColorScheme(color.seed ?: YoloColor.Violet.seed!!, dark) }
     }
