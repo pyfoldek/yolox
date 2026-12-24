@@ -8,9 +8,11 @@
 package io.element.android.features.messages.impl.timeline.factories.event
 
 import dev.zacsweers.metro.Inject
+import dev.zacsweers.metro.SingleIn
 import io.element.android.features.messages.impl.timeline.model.event.TimelineItemEventContent
 import io.element.android.features.messages.impl.timeline.model.event.TimelineItemTextBasedContent
 import io.element.android.features.messages.impl.timeline.model.event.TimelineItemTextContent
+import io.element.android.libraries.di.SessionScope
 import io.element.android.libraries.matrix.api.core.EventId
 import io.element.android.libraries.yolo.YoloConfig
 import io.element.android.services.toolbox.api.strings.StringProvider
@@ -22,6 +24,7 @@ private const val MAX_MESSAGES = 1_000
  * Text of the messages displayed in the timeline, used when the sender deletes them.
  * It stays in memory only: nothing is written on the disk, and everything is forgotten with the process.
  */
+@SingleIn(SessionScope::class)
 @Inject
 class DeletedMessages(
     private val stringProvider: StringProvider,

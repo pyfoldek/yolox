@@ -32,13 +32,22 @@ import io.element.android.libraries.featureflag.api.FeatureFlagService
 import io.element.android.libraries.featureflag.api.FeatureFlags
 import io.element.android.libraries.indicator.api.IndicatorService
 import io.element.android.libraries.matrix.api.MatrixClient
+import io.element.android.libraries.matrix.api.core.RoomId
 import io.element.android.libraries.matrix.api.sync.SyncService
 import io.element.android.libraries.sessionstorage.api.SessionStore
+import io.element.android.libraries.yolo.YoloConfig
 import kotlinx.collections.immutable.persistentListOf
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.filter
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
+import java.util.Optional
+import kotlin.jvm.optionals.getOrNull
 
 @Inject
 class HomePresenter(
@@ -61,7 +70,7 @@ class HomePresenter(
     override fun present(): HomeState {
         val coroutineScope = rememberCoroutineScope()
         val matrixUser by client.userProfile.collectAsState()
-        val totalUnreadCount by client.totalUnreadCountFlow.collectAsState()
+        val totalUnreadCount by remember { client.visibleUnreadCountFlow() }.collectAsState(initial = client.totalUnreadCountFlow.value)
         val currentUserAndNeighbors by remember {
             combine(
                 client.userProfile,
@@ -140,4 +149,24 @@ class HomePresenter(
             eventSink = ::handleEvent,
         )
     }
+}
+
+/** The unread count without the hidden chats: the badge must not reveal them. */
+@OptIn(ExperimentalCoroutinesApi::class)
+private fun MatrixClient.visibleUnreadCountFlow(): Flow<Long> {
+    val concealedCountFlow = combine(YoloConfig.hiddenRooms.flow, YoloConfig.hiddenRoomsRevealed) { hiddenRooms, isRevealed ->
+        if (isRevealed) emptySet() else hiddenRooms
+    }.flatMapLatest { roomIds ->
+        if (roomIds.isEmpty()) {
+            flowOf(0L)
+        } else {
+            combine(
+                roomIds.map { roomId ->
+                    // The room can belong to another account, in which case it is never emitted
+                    getRoomInfoFlow(RoomId(roomId)).onStart { emit(Optional.empty()) }
+                }
+            ) { rooms -> rooms.sumOf { room -> room.getOrNull()?.numUnreadNotifications ?: 0L } }
+        }
+    }
+    return combine(totalUnreadCountFlow, concealedCountFlow) { total, concealed -> (total - concealed).coerceAtLeast(0L) }
 }

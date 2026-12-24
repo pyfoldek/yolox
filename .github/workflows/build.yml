@@ -43,6 +43,7 @@ jobs:
               :features:home:impl:testDebugUnitTest
               :features:preferences:impl:testDebugUnitTest
               :features:lockscreen:impl:testDebugUnitTest
+              :features:rageshake:impl:testDebugUnitTest
               :app:testFdroidDebugUnitTest
           - name: чат
             tasks: >-

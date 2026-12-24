@@ -332,6 +332,10 @@ def _():
     api('PUT', f'/_matrix/client/v3/rooms/{q(dm)}/redact/{q(event)}/{secrets.token_hex(6)}', bob.token, {})
     wait('Удалено: Сейчас я это удалю')
     shot('10-deleted')
+    # Выход из чата не должен его стереть
+    home()
+    tap('^Борис$')
+    wait('Удалено: Сейчас я это удалю')
     home()
 
 

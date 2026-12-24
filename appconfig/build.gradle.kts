@@ -33,7 +33,8 @@ android {
             value = if (isEnterpriseBuild) {
                 BuildTimeConfig.BUG_REPORT_URL ?: ""
             } else {
-                "https://rageshakes.element.io/api/submit"
+                // The logs must not be sent to Element: without the URL the reports are disabled
+                ""
             },
         )
         buildConfigFieldStr(
@@ -41,7 +42,7 @@ android {
             value = if (isEnterpriseBuild) {
                 BuildTimeConfig.BUG_REPORT_APP_NAME ?: ""
             } else {
-                "element-x-android"
+                "yolox-android"
             },
         )
     }
