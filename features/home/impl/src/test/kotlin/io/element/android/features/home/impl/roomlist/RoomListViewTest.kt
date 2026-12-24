@@ -11,10 +11,12 @@
 package io.element.android.features.home.impl.roomlist
 
 import androidx.activity.ComponentActivity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.SemanticsActions
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.AndroidComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
-import androidx.compose.ui.test.hasClickAction
+import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.longClick
 import androidx.compose.ui.test.onNodeWithContentDescription
@@ -262,8 +264,11 @@ class RoomListViewTest : RobolectricTest() {
             // Remove automatic initial events
             eventsRecorder.clear()
 
-            // The item can be below the visible part of the sheet
-            onNode(hasText(activity!!.getString(CommonStrings.common_settings)) and hasClickAction())
+            // The bottom bar has a "Settings" tab too, and the item can be below the visible part of the sheet
+            onNode(
+                hasText(activity!!.getString(CommonStrings.common_settings)) and
+                    SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button)
+            )
                 .performSemanticsAction(SemanticsActions.OnClick)
         }
 
