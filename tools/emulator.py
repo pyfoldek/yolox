@@ -215,7 +215,11 @@ def _():
     tap(tag='login-continue')
     end = time.time() + 120
     while time.time() < end:
-        if find('Борис') is not None:
+        if find('Не показывать больше') is not None:
+            # Предупреждение о том, что нет доставщика уведомлений
+            shot('02-no-distributor')
+            tap('Не показывать больше')
+        if find('^Борис') is not None:
             return
         # Предложения первого запуска
         for text in (r'^Не сейчас$', r'^Not now$', r'^Пропустить$', r'^OK$'):

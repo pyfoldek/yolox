@@ -154,6 +154,20 @@ private fun RoomListModalBottomSheetContent(
                 onFavoriteChange(!contextMenu.isFavorite)
             },
         )
+        ListItem(
+            content = {
+                Text(
+                    text = stringResource(id = CommonStrings.common_settings),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+            },
+            onClick = onRoomSettingsClick,
+            leadingContent = ListItemContent.Icon(
+                iconSource = IconSource.Vector(
+                    CompoundIcons.Settings(),
+                )
+            ),
+        )
         val isHidden = contextMenu.roomId.value in YoloConfig.hiddenRooms.value
         ListItem(
             content = {
@@ -170,20 +184,6 @@ private fun RoomListModalBottomSheetContent(
             ),
             trailingContent = ListItemContent.Switch(checked = isHidden),
             onClick = { YoloConfig.setRoomHidden(contextMenu.roomId.value, !isHidden) },
-        )
-        ListItem(
-            content = {
-                Text(
-                    text = stringResource(id = CommonStrings.common_settings),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
-            },
-            onClick = onRoomSettingsClick,
-            leadingContent = ListItemContent.Icon(
-                iconSource = IconSource.Vector(
-                    CompoundIcons.Settings(),
-                )
-            ),
         )
         if (canReportRoom) {
             ListItem(
