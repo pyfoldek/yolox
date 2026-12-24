@@ -7,6 +7,9 @@ on:
       run_id:
         description: Номер прогона «Сборка», из которого взять APK
         required: true
+      attempts:
+        description: Список попыток, они идут параллельно
+        default: '[1]'
 
 permissions: {}
 
@@ -14,6 +17,10 @@ jobs:
   emulator:
     name: Эмулятор
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        attempt: ${{ fromJSON(inputs.attempts || '[1]') }}
     timeout-minutes: 40
     permissions:
       contents: read
@@ -67,7 +74,7 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: screens
+          name: screens-${{ matrix.attempt }}
           path: |
             screens
             synapse.log

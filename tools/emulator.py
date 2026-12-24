@@ -164,6 +164,18 @@ def shot(name):
     (OUT / f'{name}.png').write_bytes(subprocess.run(['adb', 'exec-out', 'screencap', '-p'], capture_output=True, timeout=60).stdout)
 
 
+def stacks(name):
+    """Стеки всех потоков приложения: по ним видно, где оно зависло."""
+    pid = adb('pidof', APP).strip()
+    if not pid:
+        return
+    sh('adb', 'root')
+    sh('adb', 'wait-for-device')
+    adb('kill', '-3', pid)
+    time.sleep(4)
+    (OUT / f'{name}-stacks.txt').write_text(adb('cat $(ls -t /data/anr/* | head -1)'))
+
+
 def step(title):
     def run(function):
         try:
@@ -173,6 +185,8 @@ def step(title):
             results.append((False, title, f'{type(error).__name__}: {error}'))
             index = len(results)
             shot(f'fail-{index}')
+            if index <= 2:
+                stacks(f'fail-{index}')
             (OUT / f'fail-{index}.txt').write_text('\n'.join(
                 f"{n.get('resource-id')} | {n.get('text')} | {n.get('content-desc')} | {n.get('bounds')}" for n in nodes()))
         print(results[-1], flush=True)
