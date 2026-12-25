@@ -9,14 +9,17 @@
 package io.element.android.libraries.designsystem.theme
 
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.sp
 import io.element.android.compound.tokens.generated.TypographyTokens
+import io.element.android.libraries.yolo.Wide
 
 /*
  * This file contains aliases for TypographyTokens.
  */
 
 val TypographyTokens.aliasScreenTitle: TextStyle
-    get() = fontHeadingSmMedium
+    get() = fontHeadingSmMedium.copy(fontFamily = Wide, fontWeight = FontWeight.Bold, fontSize = 18.sp, letterSpacing = (-0.3).sp)
 
 val TypographyTokens.aliasButtonText: TextStyle
     get() = fontBodyLgMedium

@@ -216,7 +216,7 @@ private fun OnBoardingContent(state: OnBoardingState) {
         ) {
             ElementLogoAtom(
                 size = ElementLogoAtomSize.Large,
-                modifier = Modifier.padding(top = ElementLogoAtomSize.Large.shadowRadius / 2)
+                modifier = Modifier.padding(top = 30.dp)
             )
         }
         Box(

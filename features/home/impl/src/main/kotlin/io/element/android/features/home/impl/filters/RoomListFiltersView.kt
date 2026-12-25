@@ -37,7 +37,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.unit.dp
@@ -51,6 +50,7 @@ import io.element.android.libraries.designsystem.theme.components.Icon
 import io.element.android.libraries.designsystem.theme.components.Text
 import io.element.android.libraries.testtags.TestTags
 import io.element.android.libraries.testtags.testTag
+import io.element.android.libraries.yolo.LocalLine
 
 /**
  * Ref: https://www.figma.com/design/G1xy0HDZKJf5TCRFmKb5d5/Compound-Android-Components?node-id=2191-606
@@ -175,7 +175,7 @@ private fun RoomListFilterView(
     modifier: Modifier = Modifier
 ) {
     val background = animateColorAsState(
-        targetValue = if (selected) ElementTheme.colors.bgActionPrimaryRest else ElementTheme.colors.bgCanvasDefault,
+        targetValue = if (selected) ElementTheme.colors.bgActionPrimaryRest else ElementTheme.colors.bgSubtleSecondary,
         animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
         label = "chip background colour",
     )
@@ -185,7 +185,7 @@ private fun RoomListFilterView(
         label = "chip text colour",
     )
     val borderColour = animateColorAsState(
-        targetValue = if (selected) Color.Transparent else ElementTheme.colors.borderInteractiveSecondary,
+        targetValue = LocalLine.current,
         animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
         label = "chip border colour",
     )
@@ -211,6 +211,9 @@ private fun RoomListFilterView(
             enabled = true,
             selected = selected,
             borderColor = borderColour.value,
+            selectedBorderColor = borderColour.value,
+            borderWidth = 2.dp,
+            selectedBorderWidth = 2.dp,
         ),
     )
 }

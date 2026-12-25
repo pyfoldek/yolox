@@ -29,6 +29,7 @@ import io.element.android.libraries.designsystem.components.avatar.AvatarSize
 import io.element.android.libraries.designsystem.preview.ElementPreview
 import io.element.android.libraries.designsystem.preview.PreviewsDayNight
 import io.element.android.libraries.designsystem.theme.placeholderBackground
+import io.element.android.libraries.yolo.slab
 import io.element.android.libraries.yolo.yoloCardShape
 
 /**
@@ -43,7 +44,7 @@ internal fun RoomSummaryPlaceholderRow(
             .fillMaxWidth()
             .padding(horizontal = 8.dp, vertical = 2.dp)
             .height(minHeight)
-            .background(color = ElementTheme.colors.bgSubtleSecondary, shape = yoloCardShape())
+            .slab(yoloCardShape(), ElementTheme.colors.bgSubtleSecondary)
             .padding(horizontal = 14.dp),
     ) {
         Box(

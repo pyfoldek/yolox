@@ -85,6 +85,7 @@ import io.element.android.libraries.matrix.api.core.EventId
 import io.element.android.libraries.matrix.api.core.RoomId
 import io.element.android.libraries.matrix.api.core.SessionId
 import io.element.android.libraries.ui.strings.CommonStrings
+import io.element.android.libraries.yolo.DockPaint
 import kotlinx.coroutines.launch
 
 @Composable
@@ -217,11 +218,6 @@ private fun HomeScaffold(
                 selectedNavigationItem = state.currentHomeNavigationBarItem,
                 currentUserAndNeighbors = state.currentUserAndNeighbors,
                 showAvatarIndicator = state.showAvatarIndicator,
-                areSearchResultsDisplayed = if (roomListState.globalSearchState.isEnabled) {
-                    roomListState.globalSearchState.isSearchActive
-                } else {
-                    roomListState.searchState.isSearchActive
-                },
                 onToggleSearch = {
                     if (roomListState.globalSearchState.isEnabled) {
                         roomListState.globalSearchState.eventSink(GlobalSearchEvent.ToggleSearchVisibility)
@@ -380,8 +376,7 @@ private fun HomeBottomBar(
         Surface(
             modifier = Modifier.weight(1f),
             shape = CircleShape,
-            color = ElementTheme.materialColors.surfaceContainerHigh,
-            shadowElevation = 8.dp,
+            color = DockPaint.back,
         ) {
             Row(modifier = Modifier.padding(6.dp)) {
                 HomeNavigationBarItem.entries.forEach { item ->
@@ -419,10 +414,10 @@ private fun HomeBottomBarItem(
     modifier: Modifier = Modifier,
 ) {
     val background by animateColorAsState(
-        targetValue = if (isSelected) ElementTheme.materialColors.secondaryContainer else Color.Transparent,
+        targetValue = if (isSelected) DockPaint.chosen else Color.Transparent,
         label = "bottom bar item",
     )
-    val content = if (isSelected) ElementTheme.materialColors.onSecondaryContainer else ElementTheme.colors.iconSecondary
+    val content = DockPaint.ink(isSelected)
     Column(
         modifier = modifier
             .clip(CircleShape)
@@ -436,8 +431,8 @@ private fun HomeBottomBarItem(
             badge = {
                 if (counter != null) {
                     Badge(
-                        containerColor = ElementTheme.colors.bgAccentRest,
-                        contentColor = ElementTheme.colors.textOnSolidPrimary,
+                        containerColor = ElementTheme.materialColors.secondaryContainer,
+                        contentColor = ElementTheme.materialColors.onSecondaryContainer,
                     ) {
                         Text(text = if (counter > 99) "99+" else counter.toString(), style = ElementTheme.typography.fontBodyXsMedium)
                     }

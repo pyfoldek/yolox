@@ -8,7 +8,6 @@
 
 package io.element.android.features.home.impl.components
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -29,7 +28,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
@@ -68,6 +66,7 @@ import io.element.android.libraries.matrix.ui.components.InviteSenderView
 import io.element.android.libraries.matrix.ui.model.InviteSender
 import io.element.android.libraries.ui.strings.CommonStrings
 import io.element.android.libraries.yolo.YoloConfig
+import io.element.android.libraries.yolo.slab
 import io.element.android.libraries.yolo.yoloCardShape
 import timber.log.Timber
 
@@ -196,8 +195,7 @@ private fun RoomSummaryScaffoldRow(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 8.dp, vertical = (density.rowGap / 2f).dp)
-            .clip(yoloCardShape())
-            .background(ElementTheme.colors.bgSubtleSecondary)
+            .slab(yoloCardShape(), ElementTheme.colors.bgSubtleSecondary)
             .then(clickModifier)
             .padding(horizontal = 14.dp, vertical = density.rowVerticalPadding.dp)
             .height(IntrinsicSize.Min),

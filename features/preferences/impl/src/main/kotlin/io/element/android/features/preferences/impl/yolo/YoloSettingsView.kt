@@ -23,6 +23,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -52,6 +53,7 @@ import io.element.android.libraries.designsystem.theme.components.Icon
 import io.element.android.libraries.designsystem.theme.components.IconSource
 import io.element.android.libraries.designsystem.theme.components.ListItem
 import io.element.android.libraries.designsystem.theme.components.Text
+import io.element.android.libraries.yolo.LocalLine
 import io.element.android.libraries.yolo.YoloAppIcon
 import io.element.android.libraries.yolo.YoloColor
 import io.element.android.libraries.yolo.YoloConfig
@@ -254,6 +256,14 @@ private fun <T> Chips(
                 onClick = { onSelect(entry) },
                 label = { Text(text = label(entry), modifier = Modifier.padding(vertical = 10.dp)) },
                 shape = CircleShape,
+                border = FilterChipDefaults.filterChipBorder(
+                    enabled = true,
+                    selected = entry == selected,
+                    borderColor = LocalLine.current,
+                    selectedBorderColor = LocalLine.current,
+                    borderWidth = 2.dp,
+                    selectedBorderWidth = 2.dp,
+                ),
             )
         }
     }
