@@ -9,10 +9,8 @@ package io.element.android.libraries.yolo
 
 import android.os.Build
 import androidx.compose.material3.ColorScheme
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Color
@@ -89,87 +87,7 @@ private fun labToLinearRgb(l: Double, a: Double, b: Double): DoubleArray {
     )
 }
 
-fun yoloColorScheme(seed: Int, dark: Boolean): ColorScheme {
-    val (hue, seedChroma) = TonalPalette.hueAndChroma(seed)
-    // A grey seed keeps a grey interface
-    val strength = (seedChroma / 40).coerceIn(0.1, 1.0)
-    val primary = TonalPalette(hue, 60 * strength)
-    val secondary = TonalPalette(hue, 18 * strength)
-    val tertiary = TonalPalette(hue + Math.PI / 3, 32 * strength)
-    val neutral = TonalPalette(hue, 6 * strength)
-    val variant = TonalPalette(hue, 11 * strength)
-    return if (dark) {
-        darkColorScheme(
-            primary = primary.tone(80),
-            onPrimary = primary.tone(20),
-            primaryContainer = primary.tone(30),
-            onPrimaryContainer = primary.tone(90),
-            inversePrimary = primary.tone(40),
-            secondary = secondary.tone(80),
-            onSecondary = secondary.tone(20),
-            secondaryContainer = secondary.tone(30),
-            onSecondaryContainer = secondary.tone(90),
-            tertiary = tertiary.tone(80),
-            onTertiary = tertiary.tone(20),
-            tertiaryContainer = tertiary.tone(30),
-            onTertiaryContainer = tertiary.tone(90),
-            background = neutral.tone(6),
-            onBackground = neutral.tone(90),
-            surface = neutral.tone(6),
-            onSurface = neutral.tone(90),
-            surfaceVariant = variant.tone(30),
-            onSurfaceVariant = variant.tone(80),
-            surfaceTint = primary.tone(80),
-            inverseSurface = neutral.tone(90),
-            inverseOnSurface = neutral.tone(20),
-            outline = variant.tone(60),
-            outlineVariant = variant.tone(30),
-            scrim = Color.Black,
-            surfaceBright = neutral.tone(24),
-            surfaceDim = neutral.tone(6),
-            surfaceContainerLowest = neutral.tone(4),
-            surfaceContainerLow = neutral.tone(10),
-            surfaceContainer = neutral.tone(12),
-            surfaceContainerHigh = neutral.tone(17),
-            surfaceContainerHighest = neutral.tone(22),
-        )
-    } else {
-        lightColorScheme(
-            primary = primary.tone(40),
-            onPrimary = Color.White,
-            primaryContainer = primary.tone(90),
-            onPrimaryContainer = primary.tone(10),
-            inversePrimary = primary.tone(80),
-            secondary = secondary.tone(40),
-            onSecondary = Color.White,
-            secondaryContainer = secondary.tone(90),
-            onSecondaryContainer = secondary.tone(10),
-            tertiary = tertiary.tone(40),
-            onTertiary = Color.White,
-            tertiaryContainer = tertiary.tone(90),
-            onTertiaryContainer = tertiary.tone(10),
-            background = neutral.tone(98),
-            onBackground = neutral.tone(10),
-            surface = neutral.tone(98),
-            onSurface = neutral.tone(10),
-            surfaceVariant = variant.tone(90),
-            onSurfaceVariant = variant.tone(30),
-            surfaceTint = primary.tone(40),
-            inverseSurface = neutral.tone(20),
-            inverseOnSurface = neutral.tone(95),
-            outline = variant.tone(50),
-            outlineVariant = variant.tone(80),
-            scrim = Color.Black,
-            surfaceBright = neutral.tone(98),
-            surfaceDim = neutral.tone(87),
-            surfaceContainerLowest = Color.White,
-            surfaceContainerLow = neutral.tone(96),
-            surfaceContainer = neutral.tone(94),
-            surfaceContainerHigh = neutral.tone(92),
-            surfaceContainerHighest = neutral.tone(90),
-        )
-    }
-}
+fun yoloColorScheme(seed: Int, dark: Boolean): ColorScheme = scheme(Color(seed), dark, false)
 
 @Composable
 fun rememberYoloColorScheme(dark: Boolean, color: YoloColor = YoloConfig.color.value): ColorScheme {
@@ -178,7 +96,7 @@ fun rememberYoloColorScheme(dark: Boolean, color: YoloColor = YoloConfig.color.v
         // The configuration changes with the wallpaper colours
         val configuration = LocalConfiguration.current
         remember(context, configuration, dark) {
-            if (dark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+            scheme(if (dark) dynamicDarkColorScheme(context).primary else dynamicLightColorScheme(context).primary, dark, false)
         }
     } else {
         remember(color, dark) { yoloColorScheme(color.seed ?: YoloColor.Violet.seed!!, dark) }

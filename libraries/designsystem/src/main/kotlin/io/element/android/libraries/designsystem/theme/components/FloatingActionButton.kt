@@ -8,6 +8,9 @@
 
 package io.element.android.libraries.designsystem.theme.components
 
+import androidx.compose.material3.MaterialTheme
+import io.element.android.libraries.yolo.outlined
+import io.element.android.libraries.yolo.Ink
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.padding
@@ -35,15 +38,15 @@ fun FloatingActionButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     shape: Shape = FloatingActionButtonDefaults.shape,
-    containerColor: Color = ElementTheme.colors.bgAccentRest,
-    contentColor: Color = ElementTheme.colors.iconOnSolidPrimary,
-    elevation: FloatingActionButtonElevation = FloatingActionButtonDefaults.elevation(),
+    containerColor: Color = MaterialTheme.colorScheme.tertiaryContainer,
+    contentColor: Color = Ink,
+    elevation: FloatingActionButtonElevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     content: @Composable () -> Unit,
 ) {
     androidx.compose.material3.FloatingActionButton(
         onClick = onClick,
-        modifier = modifier.testTag(TestTags.floatingActionButton),
+        modifier = modifier.testTag(TestTags.floatingActionButton).outlined(shape),
         shape = shape,
         containerColor = containerColor,
         contentColor = contentColor,

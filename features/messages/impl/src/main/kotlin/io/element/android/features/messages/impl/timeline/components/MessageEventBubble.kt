@@ -8,6 +8,7 @@
 
 package io.element.android.features.messages.impl.timeline.components
 
+import io.element.android.libraries.yolo.LocalLine
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -96,7 +97,8 @@ fun MessageEventBubble(
     val radiusPx = (avatarRadius + SENDER_AVATAR_BORDER_WIDTH).toPx()
     val yOffsetPx = -(NEGATIVE_MARGIN_FOR_BUBBLE + avatarRadius).toPx()
 
-    val updatedBorderColor by rememberUpdatedState(borderColor)
+    val line = LocalLine.current
+    val updatedBorderColor by rememberUpdatedState(borderColor ?: line)
     BoxWithConstraints(
         modifier = modifier
             .drawWithCache {
@@ -117,8 +119,8 @@ fun MessageEventBubble(
                         // Then draw the content on top of it
                         drawContent()
 
-                        // Draw border color, if any
-                        updatedBorderColor?.let { drawOutline(outline, it, style = Stroke(width = 1.dp.toPx())) }
+                        // Half of the line is outside of the clip, so 2 dp are left
+                        updatedBorderColor?.let { drawOutline(outline, it, style = Stroke(width = 4.dp.toPx())) }
 
                         // And then clip the top start corner if needed to make room for the avatar
                         if (cutTopStart) {

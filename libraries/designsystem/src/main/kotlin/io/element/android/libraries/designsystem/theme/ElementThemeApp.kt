@@ -8,6 +8,9 @@
 
 package io.element.android.libraries.designsystem.theme
 
+import io.element.android.compound.theme.isDark
+import io.element.android.libraries.yolo.lineOn
+import io.element.android.libraries.yolo.LocalLine
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -81,6 +84,7 @@ fun ElementThemeApp(
     val darkScheme = rememberYoloColorScheme(dark = true)
     CompositionLocalProvider(
         LocalBuildMeta provides buildMeta,
+        LocalLine provides lineOn(theme.isDark()),
     ) {
         ElementTheme(
             theme = theme,

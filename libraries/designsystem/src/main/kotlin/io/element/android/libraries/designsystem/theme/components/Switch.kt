@@ -8,6 +8,9 @@
 
 package io.element.android.libraries.designsystem.theme.components
 
+import androidx.compose.material3.MaterialTheme
+import io.element.android.libraries.yolo.LocalLine
+import io.element.android.libraries.yolo.Ink
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -56,9 +59,11 @@ fun Switch(
 @Composable
 internal fun compoundSwitchColors() = SwitchDefaults.colors(
     uncheckedThumbColor = ElementTheme.colors.iconSecondary,
-    uncheckedBorderColor = ElementTheme.colors.borderInteractivePrimary,
-    uncheckedTrackColor = Color.Transparent,
-    checkedTrackColor = ElementTheme.colors.bgAccentRest,
+    uncheckedBorderColor = LocalLine.current,
+    checkedBorderColor = LocalLine.current,
+    checkedThumbColor = Ink,
+    uncheckedTrackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
+    checkedTrackColor = MaterialTheme.colorScheme.secondaryContainer,
     disabledUncheckedBorderColor = ElementTheme.colors.borderDisabled,
     disabledUncheckedThumbColor = ElementTheme.colors.iconDisabled,
     disabledCheckedTrackColor = ElementTheme.colors.iconDisabled,

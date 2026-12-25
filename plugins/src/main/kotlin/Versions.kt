@@ -54,8 +54,8 @@ object Versions {
      * AAB will have a ABI code of 0.
      * See comment above for the calculation method.
      */
-    const val VERSION_CODE = 100
-    const val VERSION_NAME = "1.0.0"
+    const val VERSION_CODE = 110
+    const val VERSION_NAME = "1.1.0"
 
     /**
      * Compile SDK version. Must be updated when a new Android version is released.

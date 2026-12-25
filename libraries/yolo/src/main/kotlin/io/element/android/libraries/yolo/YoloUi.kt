@@ -7,7 +7,6 @@
 
 package io.element.android.libraries.yolo
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,7 +18,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -59,8 +57,7 @@ fun YoloCard(
         modifier = modifier
             .fillMaxWidth()
             .padding(horizontal = 12.dp, vertical = 6.dp)
-            .clip(yoloCardShape())
-            .background(MaterialTheme.colorScheme.surfaceContainer)
+            .slab(yoloCardShape(), MaterialTheme.colorScheme.surfaceContainer)
             .padding(vertical = 6.dp),
         content = content,
     )

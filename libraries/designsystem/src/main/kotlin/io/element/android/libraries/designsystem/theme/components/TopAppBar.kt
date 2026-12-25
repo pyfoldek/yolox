@@ -8,6 +8,9 @@
 
 package io.element.android.libraries.designsystem.theme.components
 
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.font.FontWeight
+import io.element.android.libraries.yolo.Wide
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.material3.LocalContentColor
@@ -52,7 +55,7 @@ fun TopAppBar(
             Text(
                 text = titleStr,
                 modifier = Modifier.semantics { heading() },
-                style = ElementTheme.typography.aliasScreenTitle,
+                style = ElementTheme.typography.aliasScreenTitle.copy(fontFamily = Wide, fontWeight = FontWeight.Bold, fontSize = 18.sp, letterSpacing = (-0.3).sp),
             )
         },
         modifier = modifier,

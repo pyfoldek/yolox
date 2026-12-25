@@ -8,6 +8,7 @@
 
 package io.element.android.libraries.designsystem.theme.components
 
+import io.element.android.libraries.yolo.edge
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
@@ -31,7 +32,7 @@ fun Surface(
     contentColor: Color = contentColorFor(color),
     tonalElevation: Dp = 0.dp,
     shadowElevation: Dp = 0.dp,
-    border: BorderStroke? = null,
+    border: BorderStroke? = edge(shape, color),
     content: @Composable () -> Unit
 ) {
     androidx.compose.material3.Surface(
@@ -39,8 +40,8 @@ fun Surface(
         shape = shape,
         color = color,
         contentColor = contentColor,
-        tonalElevation = tonalElevation,
-        shadowElevation = shadowElevation,
+        tonalElevation = 0.dp,
+        shadowElevation = 0.dp,
         border = border,
         content = content,
     )

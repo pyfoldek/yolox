@@ -15,6 +15,7 @@
 @file:Suppress("all")
 package io.element.android.compound.tokens.generated
 
+import io.element.android.libraries.yolo.Wide
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.TextStyle
@@ -97,10 +98,10 @@ object TypographyTokens {
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
     )
     val fontHeadingLgBold = TextStyle(
-        fontFamily = FontFamily.Default,
+        fontFamily = Wide,
         fontWeight = FontWeight.W700,
         lineHeight = 34.sp,
-        fontSize = 28.sp,
+        fontSize = 24.sp,
         letterSpacing = 0.em,
         platformStyle = PlatformTextStyle(includeFontPadding = false),
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
@@ -115,10 +116,10 @@ object TypographyTokens {
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
     )
     val fontHeadingMdBold = TextStyle(
-        fontFamily = FontFamily.Default,
+        fontFamily = Wide,
         fontWeight = FontWeight.W700,
         lineHeight = 27.sp,
-        fontSize = 22.sp,
+        fontSize = 19.sp,
         letterSpacing = 0.em,
         platformStyle = PlatformTextStyle(includeFontPadding = false),
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
@@ -151,10 +152,10 @@ object TypographyTokens {
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
     )
     val fontHeadingXlBold = TextStyle(
-        fontFamily = FontFamily.Default,
+        fontFamily = Wide,
         fontWeight = FontWeight.W700,
         lineHeight = 41.sp,
-        fontSize = 34.sp,
+        fontSize = 28.sp,
         letterSpacing = 0.em,
         platformStyle = PlatformTextStyle(includeFontPadding = false),
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)

@@ -8,6 +8,7 @@
 
 package io.element.android.libraries.designsystem.theme.components
 
+import io.element.android.libraries.yolo.LocalLine
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
@@ -193,15 +194,15 @@ private fun ButtonInternal(
     val shape = RoundedCornerShape(percent = 50)
 
     val border = when (style) {
-        ButtonStyle.Filled -> null
+        ButtonStyle.Filled -> if (enabled) BorderStroke(2.dp, LocalLine.current) else null
         ButtonStyle.Outlined -> BorderStroke(
-            width = 1.dp,
+            width = 2.dp,
             color = if (destructive) {
                 ElementTheme.colors.borderCriticalPrimary.copy(
                     alpha = if (enabled) 1f else 0.5f
                 )
             } else {
-                ElementTheme.colors.borderInteractiveSecondary
+                if (enabled) LocalLine.current else ElementTheme.colors.borderInteractiveSecondary
             }
         )
         ButtonStyle.Text -> null
@@ -319,7 +320,7 @@ internal enum class ButtonStyle {
     fun getColors(destructive: Boolean): ButtonColors = when (this) {
         Filled -> ButtonDefaults.filledTonalButtonColors(
             containerColor = getPrimaryColor(destructive),
-            contentColor = ElementTheme.materialColors.onPrimary,
+            contentColor = if (destructive) ElementTheme.materialColors.onPrimary else ElementTheme.materialColors.inverseOnSurface,
             disabledContainerColor = if (destructive) {
                 ElementTheme.colors.bgCriticalPrimary.copy(alpha = 0.5f)
             } else {
@@ -328,8 +329,8 @@ internal enum class ButtonStyle {
             disabledContentColor = ElementTheme.colors.textOnSolidPrimary
         )
         Outlined -> ButtonDefaults.outlinedButtonColors(
-            containerColor = Color.Transparent,
-            contentColor = getPrimaryColor(destructive),
+            containerColor = ElementTheme.materialColors.surfaceContainer,
+            contentColor = if (destructive) getPrimaryColor(true) else ElementTheme.materialColors.onSurface,
             disabledContainerColor = Color.Transparent,
             disabledContentColor = getDisabledContentColor(destructive),
         )
@@ -351,7 +352,7 @@ internal enum class ButtonStyle {
         return if (destructive) {
             ElementTheme.colors.bgCriticalPrimary
         } else {
-            ElementTheme.materialColors.primary
+            ElementTheme.materialColors.inverseSurface
         }
     }
 

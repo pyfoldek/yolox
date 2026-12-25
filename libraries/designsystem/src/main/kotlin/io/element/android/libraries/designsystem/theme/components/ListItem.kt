@@ -8,6 +8,9 @@
 
 package io.element.android.libraries.designsystem.theme.components
 
+import io.element.android.libraries.yolo.Ink
+import io.element.android.libraries.yolo.Paint
+import io.element.android.libraries.yolo.slab
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
@@ -196,19 +199,25 @@ private fun IconTile(icon: ListItemContent.Icon, color: Color, enabled: Boolean)
     val (background, foreground) = if (isCritical) {
         ElementTheme.colors.bgCriticalSubtle to ElementTheme.colors.iconCriticalPrimary
     } else {
-        ElementTheme.materialColors.primaryContainer to ElementTheme.materialColors.onPrimaryContainer
+        Paint.of(icon.paintKey()) to Ink
     }
     Box(
         modifier = Modifier
             .size(44.dp)
             .alpha(if (enabled) 1f else 0.4f)
-            .background(background, RoundedCornerShape(YoloConfig.corners.value.tile.dp)),
+            .slab(RoundedCornerShape(YoloConfig.corners.value.tile.dp), background),
         contentAlignment = Alignment.Center,
     ) {
         CompositionLocalProvider(LocalContentColor provides foreground) {
             icon.View(isItemEnabled = enabled)
         }
     }
+}
+
+/** The same icon always gets the same paint. */
+private fun ListItemContent.Icon.paintKey(): Int = when (val source = iconSource) {
+    is IconSource.Vector -> source.vector.name.hashCode()
+    is IconSource.Resource -> source.id
 }
 
 /**

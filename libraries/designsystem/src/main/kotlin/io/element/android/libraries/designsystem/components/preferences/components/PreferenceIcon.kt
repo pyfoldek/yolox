@@ -8,6 +8,9 @@
 
 package io.element.android.libraries.designsystem.components.preferences.components
 
+import io.element.android.libraries.yolo.Ink
+import io.element.android.libraries.yolo.Paint
+import io.element.android.libraries.yolo.slab
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
@@ -74,7 +77,7 @@ private fun PreferenceIcon(
                 modifier
                     .size(44.dp)
                     .alpha(if (enabled) 1f else 0.4f)
-                    .background(ElementTheme.materialColors.primaryContainer, RoundedCornerShape(YoloConfig.corners.value.tile.dp))
+                    .slab(RoundedCornerShape(YoloConfig.corners.value.tile.dp), Paint.of(icon?.name?.hashCode() ?: iconResourceId ?: 0))
             } else {
                 modifier
             },
@@ -84,7 +87,7 @@ private fun PreferenceIcon(
                 imageVector = icon,
                 resourceId = iconResourceId,
                 contentDescription = null,
-                tint = if (isTile) ElementTheme.materialColors.onPrimaryContainer else tintColor ?: enabled.toIconSecondaryEnabledColor(),
+                tint = if (isTile) Ink else tintColor ?: enabled.toIconSecondaryEnabledColor(),
                 modifier = Modifier
                     .size(24.dp),
             )

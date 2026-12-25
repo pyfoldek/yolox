@@ -7,6 +7,7 @@
 
 package io.element.android.libraries.designsystem.theme.components
 
+import io.element.android.libraries.yolo.DockPaint
 import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -51,7 +52,7 @@ fun HorizontalFloatingToolbar(
     expanded: Boolean = true,
     floatingActionButton: (@Composable () -> Unit)? = null,
     colors: FloatingToolbarColors = FloatingToolbarDefaults.standardFloatingToolbarColors().copy(
-        toolbarContainerColor = ElementTheme.colors.bgSubtleSecondary,
+        toolbarContainerColor = DockPaint.back,
     ),
     contentPadding: PaddingValues = PaddingValues(
         vertical = 8.dp,
@@ -64,7 +65,7 @@ fun HorizontalFloatingToolbar(
     floatingActionButtonPosition: FloatingToolbarHorizontalFabPosition =
         FloatingToolbarHorizontalFabPosition.End,
     animationSpec: FiniteAnimationSpec<Float> = FloatingToolbarDefaults.animationSpec(),
-    expandedShadowElevation: Dp = 8.dp,
+    expandedShadowElevation: Dp = 0.dp,
     collapsedShadowElevation: Dp = if (floatingActionButton == null) {
         FloatingToolbarDefaults.ContainerCollapsedElevation
     } else {
@@ -128,13 +129,13 @@ fun HorizontalFloatingToolbarItem(
     ) {
         val colors = if (isSelected) {
             IconButtonDefaults.filledIconButtonColors().copy(
-                containerColor = ElementTheme.colors.bgCanvasDefault,
-                contentColor = ElementTheme.colors.iconPrimary,
+                containerColor = DockPaint.chosen,
+                contentColor = DockPaint.ink(true),
             )
         } else {
             IconButtonDefaults.filledIconButtonColors().copy(
                 containerColor = Color.Transparent,
-                contentColor = ElementTheme.colors.iconSecondary,
+                contentColor = DockPaint.ink(false),
             )
         }
         BadgedBox(
