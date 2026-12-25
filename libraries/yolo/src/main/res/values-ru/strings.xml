@@ -8,6 +8,8 @@
     <string name="yolo_section_privacy">Приватность</string>
     <string name="yolo_section_chats">Чаты</string>
     <string name="yolo_section_connection">Подключение</string>
+    <string name="yolo_design">Дизайн</string>
+    <string name="yolo_design_new">Новый</string>
     <string name="yolo_color">Цвет</string>
     <string name="yolo_color_system">Из обоев</string>
     <string name="yolo_color_violet">Фиолетовый</string>

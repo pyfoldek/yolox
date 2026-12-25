@@ -8,6 +8,7 @@
 
 package io.element.android.libraries.designsystem.theme
 
+import io.element.android.libraries.yolo.Design
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
@@ -19,7 +20,7 @@ import io.element.android.libraries.yolo.Wide
  */
 
 val TypographyTokens.aliasScreenTitle: TextStyle
-    get() = fontHeadingSmMedium.copy(fontFamily = Wide, fontWeight = FontWeight.Bold, fontSize = 18.sp, letterSpacing = (-0.3).sp)
+    get() = if (Design.material) fontHeadingSmMedium else fontHeadingSmMedium.copy(fontFamily = Wide, fontWeight = FontWeight.Bold, fontSize = 18.sp, letterSpacing = (-0.3).sp)
 
 val TypographyTokens.aliasButtonText: TextStyle
     get() = fontBodyLgMedium

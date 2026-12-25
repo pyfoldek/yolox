@@ -8,6 +8,7 @@
 
 package io.element.android.libraries.designsystem.theme.components
 
+import io.element.android.libraries.yolo.Design
 import androidx.compose.material3.MaterialTheme
 import io.element.android.libraries.yolo.outlined
 import io.element.android.libraries.yolo.Ink
@@ -38,9 +39,9 @@ fun FloatingActionButton(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
     shape: Shape = FloatingActionButtonDefaults.shape,
-    containerColor: Color = MaterialTheme.colorScheme.tertiaryContainer,
-    contentColor: Color = Ink,
-    elevation: FloatingActionButtonElevation = FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
+    containerColor: Color = Design.pick(MaterialTheme.colorScheme.tertiaryContainer) { primary },
+    contentColor: Color = Design.pick(Ink) { onPrimary },
+    elevation: FloatingActionButtonElevation = if (Design.material) FloatingActionButtonDefaults.elevation() else FloatingActionButtonDefaults.elevation(0.dp, 0.dp, 0.dp, 0.dp),
     interactionSource: MutableInteractionSource = remember { MutableInteractionSource() },
     content: @Composable () -> Unit,
 ) {

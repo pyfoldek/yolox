@@ -8,6 +8,7 @@
 
 package io.element.android.features.home.impl
 
+import io.element.android.libraries.yolo.Design
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
@@ -377,6 +378,7 @@ private fun HomeBottomBar(
             modifier = Modifier.weight(1f),
             shape = CircleShape,
             color = DockPaint.back,
+            shadowElevation = if (Design.material) 8.dp else 0.dp,
         ) {
             Row(modifier = Modifier.padding(6.dp)) {
                 HomeNavigationBarItem.entries.forEach { item ->
@@ -431,8 +433,8 @@ private fun HomeBottomBarItem(
             badge = {
                 if (counter != null) {
                     Badge(
-                        containerColor = ElementTheme.materialColors.secondaryContainer,
-                        contentColor = ElementTheme.materialColors.onSecondaryContainer,
+                        containerColor = Design.pick(ElementTheme.materialColors.secondaryContainer) { primary },
+                        contentColor = Design.pick(ElementTheme.materialColors.onSecondaryContainer) { onPrimary },
                     ) {
                         Text(text = if (counter > 99) "99+" else counter.toString(), style = ElementTheme.typography.fontBodyXsMedium)
                     }

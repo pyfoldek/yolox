@@ -15,7 +15,8 @@
 @file:Suppress("all")
 package io.element.android.compound.tokens.generated
 
-import io.element.android.libraries.yolo.Wide
+import io.element.android.libraries.yolo.Design
+import io.element.android.libraries.yolo.WideNew
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.TextStyle
@@ -97,8 +98,8 @@ object TypographyTokens {
         platformStyle = PlatformTextStyle(includeFontPadding = false),
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
     )
-    val fontHeadingLgBold = TextStyle(
-        fontFamily = Wide,
+    private val wideHeadingLgBold = TextStyle(
+        fontFamily = WideNew,
         fontWeight = FontWeight.W700,
         lineHeight = 34.sp,
         fontSize = 24.sp,
@@ -106,6 +107,8 @@ object TypographyTokens {
         platformStyle = PlatformTextStyle(includeFontPadding = false),
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
     )
+    val fontHeadingLgBold: TextStyle
+        get() = if (Design.material) wideHeadingLgBold.copy(fontFamily = FontFamily.Default, fontSize = 28.sp) else wideHeadingLgBold
     val fontHeadingLgRegular = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.W400,
@@ -115,8 +118,8 @@ object TypographyTokens {
         platformStyle = PlatformTextStyle(includeFontPadding = false),
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
     )
-    val fontHeadingMdBold = TextStyle(
-        fontFamily = Wide,
+    private val wideHeadingMdBold = TextStyle(
+        fontFamily = WideNew,
         fontWeight = FontWeight.W700,
         lineHeight = 27.sp,
         fontSize = 19.sp,
@@ -124,6 +127,8 @@ object TypographyTokens {
         platformStyle = PlatformTextStyle(includeFontPadding = false),
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
     )
+    val fontHeadingMdBold: TextStyle
+        get() = if (Design.material) wideHeadingMdBold.copy(fontFamily = FontFamily.Default, fontSize = 22.sp) else wideHeadingMdBold
     val fontHeadingMdRegular = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.W400,
@@ -151,8 +156,8 @@ object TypographyTokens {
         platformStyle = PlatformTextStyle(includeFontPadding = false),
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
     )
-    val fontHeadingXlBold = TextStyle(
-        fontFamily = Wide,
+    private val wideHeadingXlBold = TextStyle(
+        fontFamily = WideNew,
         fontWeight = FontWeight.W700,
         lineHeight = 41.sp,
         fontSize = 28.sp,
@@ -160,6 +165,8 @@ object TypographyTokens {
         platformStyle = PlatformTextStyle(includeFontPadding = false),
         lineHeightStyle = LineHeightStyle(LineHeightStyle.Alignment.Center, LineHeightStyle.Trim.None)
     )
+    val fontHeadingXlBold: TextStyle
+        get() = if (Design.material) wideHeadingXlBold.copy(fontFamily = FontFamily.Default, fontSize = 34.sp) else wideHeadingXlBold
     val fontHeadingXlRegular = TextStyle(
         fontFamily = FontFamily.Default,
         fontWeight = FontWeight.W400,

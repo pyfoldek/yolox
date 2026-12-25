@@ -8,6 +8,7 @@
 
 package io.element.android.features.home.impl.filters
 
+import io.element.android.libraries.yolo.Design
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -175,7 +176,7 @@ private fun RoomListFilterView(
     modifier: Modifier = Modifier
 ) {
     val background = animateColorAsState(
-        targetValue = if (selected) ElementTheme.colors.bgActionPrimaryRest else ElementTheme.colors.bgSubtleSecondary,
+        targetValue = if (selected) ElementTheme.colors.bgActionPrimaryRest else if (Design.material) ElementTheme.colors.bgCanvasDefault else ElementTheme.colors.bgSubtleSecondary,
         animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
         label = "chip background colour",
     )
@@ -185,7 +186,11 @@ private fun RoomListFilterView(
         label = "chip text colour",
     )
     val borderColour = animateColorAsState(
-        targetValue = LocalLine.current,
+        targetValue = when {
+            !Design.material -> LocalLine.current
+            selected -> Color.Transparent
+            else -> ElementTheme.colors.borderInteractiveSecondary
+        },
         animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
         label = "chip border colour",
     )
@@ -212,8 +217,8 @@ private fun RoomListFilterView(
             selected = selected,
             borderColor = borderColour.value,
             selectedBorderColor = borderColour.value,
-            borderWidth = 2.dp,
-            selectedBorderWidth = 2.dp,
+            borderWidth = if (Design.material) 1.dp else 2.dp,
+            selectedBorderWidth = if (Design.material) 0.dp else 2.dp,
         ),
     )
 }

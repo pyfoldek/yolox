@@ -8,6 +8,8 @@
     <string name="yolo_section_privacy">Privacy</string>
     <string name="yolo_section_chats">Chats</string>
     <string name="yolo_section_connection">Connection</string>
+    <string name="yolo_design">Design</string>
+    <string name="yolo_design_new">New</string>
     <string name="yolo_color">Colour</string>
     <string name="yolo_color_system">From the wallpaper</string>
     <string name="yolo_color_violet">Violet</string>

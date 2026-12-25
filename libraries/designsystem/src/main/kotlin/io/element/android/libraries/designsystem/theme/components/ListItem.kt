@@ -8,6 +8,7 @@
 
 package io.element.android.libraries.designsystem.theme.components
 
+import io.element.android.libraries.yolo.Design
 import io.element.android.libraries.yolo.Ink
 import io.element.android.libraries.yolo.Paint
 import io.element.android.libraries.yolo.slab
@@ -199,7 +200,7 @@ private fun IconTile(icon: ListItemContent.Icon, color: Color, enabled: Boolean)
     val (background, foreground) = if (isCritical) {
         ElementTheme.colors.bgCriticalSubtle to ElementTheme.colors.iconCriticalPrimary
     } else {
-        Paint.of(icon.paintKey()) to Ink
+        Design.pick(Paint.of(icon.paintKey())) { primaryContainer } to Design.pick(Ink) { onPrimaryContainer }
     }
     Box(
         modifier = Modifier

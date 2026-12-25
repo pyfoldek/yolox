@@ -7,6 +7,7 @@
 
 package io.element.android.libraries.designsystem.theme.components
 
+import io.element.android.libraries.yolo.Design
 import io.element.android.libraries.yolo.DockPaint
 import androidx.compose.animation.core.FiniteAnimationSpec
 import androidx.compose.foundation.layout.Column
@@ -65,7 +66,7 @@ fun HorizontalFloatingToolbar(
     floatingActionButtonPosition: FloatingToolbarHorizontalFabPosition =
         FloatingToolbarHorizontalFabPosition.End,
     animationSpec: FiniteAnimationSpec<Float> = FloatingToolbarDefaults.animationSpec(),
-    expandedShadowElevation: Dp = 0.dp,
+    expandedShadowElevation: Dp = if (Design.material) 8.dp else 0.dp,
     collapsedShadowElevation: Dp = if (floatingActionButton == null) {
         FloatingToolbarDefaults.ContainerCollapsedElevation
     } else {

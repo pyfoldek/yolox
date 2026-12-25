@@ -92,13 +92,14 @@ fun yoloColorScheme(seed: Int, dark: Boolean): ColorScheme = scheme(Color(seed),
 @Composable
 fun rememberYoloColorScheme(dark: Boolean, color: YoloColor = YoloConfig.color.value): ColorScheme {
     val context = LocalContext.current
+    Design.load(context)
     return if (color == YoloColor.System && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
         // The configuration changes with the wallpaper colours
         val configuration = LocalConfiguration.current
-        remember(context, configuration, dark) {
+        remember(context, configuration, dark, Design.material) {
             scheme(if (dark) dynamicDarkColorScheme(context).primary else dynamicLightColorScheme(context).primary, dark, false)
         }
     } else {
-        remember(color, dark) { yoloColorScheme(color.seed ?: YoloColor.Violet.seed!!, dark) }
+        remember(color, dark, Design.material) { yoloColorScheme(color.seed ?: YoloColor.Violet.seed!!, dark) }
     }
 }

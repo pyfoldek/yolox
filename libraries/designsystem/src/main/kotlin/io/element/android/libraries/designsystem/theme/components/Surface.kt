@@ -8,6 +8,7 @@
 
 package io.element.android.libraries.designsystem.theme.components
 
+import io.element.android.libraries.yolo.Design
 import io.element.android.libraries.yolo.edge
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Spacer
@@ -40,8 +41,8 @@ fun Surface(
         shape = shape,
         color = color,
         contentColor = contentColor,
-        tonalElevation = 0.dp,
-        shadowElevation = 0.dp,
+        tonalElevation = if (Design.material) tonalElevation else 0.dp,
+        shadowElevation = if (Design.material) shadowElevation else 0.dp,
         border = border,
         content = content,
     )

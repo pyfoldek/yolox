@@ -7,6 +7,7 @@
 
 package io.element.android.features.preferences.impl.yolo
 
+import io.element.android.libraries.yolo.Design
 import androidx.annotation.StringRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -90,6 +91,10 @@ fun YoloSettingsView(
 @Composable
 private fun AppearanceSection() {
     PreferenceCategory(title = stringResource(YoloR.string.yolo_section_appearance), showTopDivider = false) {
+        val context = LocalContext.current
+        val designs = listOf(false to stringResource(YoloR.string.yolo_design_new), true to "Material")
+        Label(stringResource(YoloR.string.yolo_design))
+        Chips(designs, designs.first { it.first == Design.material }, { it.second }) { Design.choose(context, it.first) }
         Label(stringResource(YoloR.string.yolo_color))
         ColorSwatches()
         Choice(YoloR.string.yolo_density, YoloConfig.density, YoloDensity.entries) {
@@ -259,10 +264,10 @@ private fun <T> Chips(
                 border = FilterChipDefaults.filterChipBorder(
                     enabled = true,
                     selected = entry == selected,
-                    borderColor = LocalLine.current,
-                    selectedBorderColor = LocalLine.current,
-                    borderWidth = 2.dp,
-                    selectedBorderWidth = 2.dp,
+                    borderColor = Design.pick(LocalLine.current) { outlineVariant },
+                    selectedBorderColor = Design.pick(LocalLine.current) { Color.Transparent },
+                    borderWidth = if (Design.material) 1.dp else 2.dp,
+                    selectedBorderWidth = if (Design.material) 0.dp else 2.dp,
                 ),
             )
         }
