@@ -348,7 +348,6 @@ internal enum class ButtonStyle {
     }
 
     @Composable
-    @ReadOnlyComposable
     private fun getPrimaryColor(destructive: Boolean): Color {
         return if (destructive) {
             ElementTheme.colors.bgCriticalPrimary
